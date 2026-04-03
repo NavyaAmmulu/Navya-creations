@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Navya Creation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;transition:all 0.4s ease;}
+body{background:#f2f2f2;scroll-behavior:smooth;overflow-x:hidden;}
+
+/* ================= HERO ================= */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1520975698519-59c9f6f6d6b4') no-repeat;
+  background-size:cover;
+  background-position:75% center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  animation: fadeIn 2s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.social{
+  position:absolute;
+  top:25px;
+  left:60px;
+  display:flex;
+  gap:22px;
+  z-index:2;
+  animation: slideFromLeft 1.5s ease forwards;
+}
+.social a{color:#fff;font-size:18px;transition:0.3s;}
+.social a:hover{color:#ff5a6e;transform:scale(1.2);}
+@keyframes slideFromLeft{
+  from{opacity:0;transform:translateX(-50px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  padding-left:90px;
+  color:#fff;
+  animation: slideFromBottom 2s ease forwards;
+}
+.hero-content h4{font-size:30px;font-weight:300;opacity:0;animation:fadeText 1.5s 0.5s forwards;}
+.hero-content h1{font-size:95px;letter-spacing:8px;margin:10px 0;opacity:0;animation:fadeText 1.5s 1s forwards;}
+.hero-content p{letter-spacing:4px;font-size:14px;text-transform:uppercase;opacity:0;animation:fadeText 1.5s 1.5s forwards;}
+@keyframes slideFromBottom{
+  from{opacity:0;transform:translateY(50px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeText{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.top-nav{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 120px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  backdrop-filter: blur(5px);
+  transition:0.4s ease;
+}
+.top-nav a{
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  position: relative;
+}
+.top-nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:#ff5a6e;
+  transition:0.3s;
+}
+.top-nav a:hover::after{width:100%;}
+
+/* CENTER PROFILE IMAGE */
+.nav-profile{
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  background: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d') center/cover no-repeat;
+  animation: popIn 1s ease forwards;
+}
+@keyframes popIn{
+  0%{transform:translateX(-50%) scale(0);}
+  100%{transform:translateX(-50%) scale(1);}
+}
+
+/* ================= ABOUT ================= */
+.about{
+  background:#fff;
+  padding:120px 60px;
+}
+.columns{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:60px;
+}
+h2{font-size:28px;opacity:0;animation:fadeUp 1s forwards;}
+.line{width:30px;height:2px;background:#ff4d4d;margin:10px 0 25px}
+p{color:#555;line-height:1.8;font-size:15px;opacity:0;animation:fadeUp 1s forwards;}
+.highlight{color:#ff4d4d;font-weight:600}
+
+.office p{margin-bottom:12px}
+.social-red{display:flex;gap:18px;margin-top:20px}
+.social-red a{color:#ff4d4d;font-size:18px;transition:0.3s;}
+.social-red a:hover{transform:scale(1.2);}
+
+.ex-item{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid #eee;opacity:0;animation:fadeUp 1s forwards;}
+.ex-item i{color:#ff4d4d;font-size:22px;margin-top:5px;}
+.ex-item:hover{transform:translateX(10px);transition:0.3s;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  width:55px;
+  height:55px;
+  background:#25D366;
+  border-radius:50%;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  z-index:99;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.social-media img{
+    width: 25px;
+    height: 25px;
+    margin: 10px;
+    transition:0.3s;
+}
+.social-media img:hover{transform:scale(1.3);}
+
+.message{
+    margin: 100px;
+    padding: 20px;
+    border: #eee 2px solid;
+    background-color: rgb(245, 245, 166);
+    width: 300px;
+    height: 150px;
+    animation: fadeUp 1s forwards;
+}
+.getInTouch{
+    margin: 100px 50px;
+    padding: 20px 60px 20px 30px;
+    border: #954f4f 2px solid;
+    background-color: rgb(198, 198, 75);
+    width: 450px;
+    height: 350px;
+    line-height: 35px;
+    animation: fadeUp 1s forwards;
+}
+.location {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* MAP */
+.location iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  filter: grayscale(20%);
+  transition:0.5s;
+}
+.location iframe:hover{filter: grayscale(0%);}
+
+/* CONTENT ON MAP */
+.final {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 30px;
+  padding: 60px;
+  max-width: 1100px;
+  margin: auto;
+  margin-top: 80px;
+  animation: fadeUp 1s forwards;
+}
+
+/* STATS SECTION */
+.stats-section {
+  background: #2f3439;
+  padding: 80px 0 60px;
+  position: relative;
+}
+.stats-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  color: #fff;
+  flex-wrap: wrap;
+}
+.stat-box {
+  text-align: center;
+  min-width: 160px;
+  opacity:0;
+  animation: fadeUp 1s forwards;
+}
+.stat-box i {font-size: 32px;margin-bottom: 10px;}
+.stat-box h2 {color: #ff5a6e;font-size: 32px;margin-bottom: 5px;}
+.stat-box p {font-size: 14px;opacity: 0.8;}
+.line {width: 1px;height: 80px;background: rgba(255,255,255,0.3);}
+
+/* SERVICES */
+.services {
+  padding: 80px 8%;
+  background: #fff;
+}
+.services h2 {font-size: 36px;margin-bottom: 40px;opacity:0;animation:fadeUp 1s forwards;}
+.services h2 span {color: #ff5a6e;}
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+.card {
+  border: 1px solid #e0e0e0;
+  padding: 30px;
+  background: #fff;
+  transition:0.4s;
+  opacity:0;
+  animation:fadeUp 1s forwards;
+}
+.card:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transform: translateY(-10px);
+}
+.card i {font-size: 30px;color: #ff5a6e;margin-bottom: 15px;}
+.card h3 {font-size: 18px;margin-bottom: 10px;}
+.card p {font-size: 14px;line-height: 1.6;color: #555;}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .columns{grid-template-columns:1fr}
+  .hero-content h1{font-size:50px}
+  .final{grid-template-columns:1fr}
+}
+
+/* SCROLL ANIMATION */
+[data-animate]{opacity:0;transform:translateY(40px);transition:all 0.6s ease;}
+[data-animate].active{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="social">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <div class="hero-content">
+    <div>
+      <h4>Hello, I am</h4>
+      <h1>Roshni Nadar Malhotra</h1>
+      <p>Master of Dyeing and Printing for all fabrics.</p>
+    </div>
+  </div>
+
+  <div class="nav-profile"></div>
+
+  <div class="top-nav">
+    <a style="text-align: left;" href="#">Home</a>
+    <a style="text-align: left;" href="#">About</a>
+    <a style="text-align: right;"href="#">Service</a>
+    <a style="text-align: right;"href="#">Contact</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="columns">
+
+    <div data-animate>
+      <h2>Who am I ?</h2>
+      <div class="line"></div>
+      <p>Master of saree printing at Kartik Dyeing and Printing Mill.</p><br>
+      <p>Owner of <span class="highlight">Navya Creation</span> Digital Prints.</p>
+    </div>
+
+    <div class="office" data-animate>
+      <h2>Office Info</h2>
+      <div class="line"></div>
+      <p><strong>Phone :</strong> +91 8488816558</p>
+      <p><span class="highlight">Kartik mill Address :</span> Plot no 57 & 71, Vareli, Kadodara, Gujarat 394325</p>
+      <p><span class="highlight">Navya Creation Address :</span> plot no 7, B-block no 25 Prithvei Ind Society, Vareli, Kadodara, Surat, Gujarat 394325</p>
+
+      <div class="social-red">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-google-plus-g"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div data-animate>
+      <h2>My Expertise</h2>
+      <div class="line"></div>
+
+      <div class="ex-item">
+        <i class="fas fa-cog"></i>
+        <div><strong>Saree Printing</strong><p>I deliver the best results in sarees that satisfy the customer's demands.</p></div>
+      </div><hr>
+      <div class="ex-item">
+        <i class="fas fa-cog"></i>
+        <div><strong>Indian and western dress</strong><p>I also provide fabric with best design for Indian and western dress.</p></div>
+      </div><hr>
+      <div class="ex-item">
+        <i class="fas fa-cog"></i>
+        <div><strong>Shirt and pant cloths</strong><p>I also provide digital printed shirt and pant's cloths.</p></div>
+      </div><hr>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-box" data-animate>
+      <i class="fa-solid fa-stopwatch"></i>
+      <h2>17</h2>
+      <p>Years of Exp.</p>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="stat-box" data-animate>
+      <i class="fa-regular fa-clone"></i>
+      <h2>1000+</h2>
+      <p>Designes Finished</p>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="stat-box" data-animate>
+      <i class="fa-regular fa-face-smile"></i>
+      <h2>500+</h2>
+      <p>Happy Clients</p>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="stat-box" data-animate>
+      <i class="fa-solid fa-ruler"></i>
+      <h2>100k</h2>
+      <p>meter fabric per day</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services">
+  <h2 data-animate><span>My</span> Services</h2>
+  <div class="service-cards">
+    <div class="card" data-animate>
+      <i class="fa-solid fa-box"></i>
+      <h3>Saree Daying and printing</h3>
+      <p>Our saree dyeing and printing service offers a fusion of traditional craftsmanship with modern innovation.</p>
+    </div>
+    <div class="card" data-animate>
+      <i class="fa-solid fa-box"></i>
+      <h3>Fabric provide for dress</h3>
+      <p>Our fabric providing service for dressmaking brings convenience and quality directly to your fingertips.</p>
+    </div>
+    <div class="card" data-animate>
+      <i class="fa-solid fa-box"></i>
+      <h3>Digital printing for Indian and western fabrics</h3>
+      <p>Elevate your wardrobe with our digital printing service for both Indian and Western fabrics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION MAP -->
+<section class="location">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d952428.8352732041!2d72.5532436!3d21.1752639!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be045b0a2f263e7%3A0xf840c53277f2c87a!2sNavya%20Creation!5e0!3m2!1sen!2sin!4v1766053761509!5m2!1sen!2sin" width="1000" height="850" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="final">
+    <div class="message" data-animate>
+      <h2>Send message</h2><br></br>
+      <div class="social-media">
+          <a href="https://www.facebook.com"><img src="https://th.bing.com/th/id/OIP.QHODby_bS81-x2of8vCIhgHaHa?w=171&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1"></a>
+          <a href="https://www.instagram.com"><img src="https://th.bing.com/th/id/OIP.SVxO8AjU4wgQ6UnDOShUWQHaHa?w=177&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1"></a>
+          <a href="https://www.twitter.com"><img src="https://th.bing.com/th/id/OIP.5GZWVT2DjSvTPxDzYiX4uwHaHa?w=180&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1"></a>
+          <a href="https://www.youtube.com"><img src="https://th.bing.com/th/id/OIP.n8fg7zrddKN3ddGjO-xtAgHaHa?w=181&h=181&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1"></a>
+      </div>
+    </div>
+    <div class="getInTouch" data-animate>
+      <h2>Get in Touch</h2>
+      <h3>Phone number:</h3>
+      <p>+91 8790958441</p>
+      <p>+91 7661955826</p>
+      <h3>Address:</h3>
+      <p>plot no 7, B-block no 25 Prithvei Ind Society, Vareli, Kadodara, Surat, Gujarat 394325.</p>
+      <h3>Email:</h3>
+      <p>gunjinavya2063@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<a href="#" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- SCROLL ANIMATION SCRIPT -->
+<script>
+const animateElements = document.querySelectorAll('[data-animate]');
+window.addEventListener('scroll', () => {
+  animateElements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){
+      el.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
